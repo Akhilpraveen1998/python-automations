@@ -13,6 +13,12 @@ def divide_number(a, b):
         raise ValueError("Cannot divide by zero")
     return a / b
 
+def modulo_number(a, b):
+    if b == 0:
+        raise ValueError("Cannot modulo by zero")
+    return a % b
+
+
 def main():
     print("Welcome to the simple calculator!")
     print("Select operation:")
@@ -20,9 +26,9 @@ def main():
     print("2. Subtract")
     print("3. Multiply")
     print("4. Divide")
-    
+    print("5. Modulo")
 
-    choice = input("Enter choice (1/2/3/4): ")
+    choice = input("Enter choice (1/2/3/4/5): ")
 
     num1 = float(input("Enter first number: "))
     num2 = float(input("Enter second number: "))
@@ -38,5 +44,14 @@ def main():
             print(f"The result is: {divide_number(num1, num2)}")
         except ValueError as e:
             print(e)
+    elif choice == '5':
+        try:
+            print(f"The result is: {modulo_number(num1, num2)}")
+        except ValueError as e:
+            print(e)
     else:
         print("Invalid input")
+
+
+
+main()
